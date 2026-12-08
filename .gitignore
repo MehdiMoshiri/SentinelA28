@@ -1,0 +1,25 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vsidx
+*.rsuo
+.vscode/
+
+# Logs written by the app next to the exe (may contain device data)
+logs/
+*.log
+
+# Packages and misc
+packages/
+*.nupkg
+Thumbs.db
+.DS_Store
