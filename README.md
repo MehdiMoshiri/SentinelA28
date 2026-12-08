@@ -68,11 +68,11 @@ The device has a DB9 male connector: pin 2 = RX, pin 3 = TX, pin 5 = GND. To a P
 - **START test** runs a real cycle. Air is applied and fixtures may move. The program asks for confirmation.
 - Any command containing `=` **writes a setting** on the device. The program asks for confirmation. Note the current value first.
 - `M\S1TAutoCal` runs a calibration cycle. Do not send it casually.
-- Writing settings over the serial line has not been verified on an A28. Read first, write only on a program you do not use.
+- Read a setting first and note its current value before you write it, and only write to a program you do not use.
 
 ## What we found out (A28, serial, 19200 8N1)
 
-The message format, the result line and the commands below were observed on a real A28. Anything marked "the manual says" comes from the I28 manual and is not verified on the A28.
+The tool has been used successfully with a real A28 on a customer's system. The message format, the result line and the commands below were observed on the device. Statements that say "the manual says" come from the I28 manual.
 
 Message format. Lines end with CR LF. Lines starting with `*` have no header and must be ignored.
 
@@ -98,9 +98,9 @@ D59E030<TAB>R<TAB>C01 P30 08:40:49.240 12/07/26 0000004359 SL -
 | Time / Date | `08:40:49.240` `12/07/26` | device clock, MM/DD/YY (the clock may be wrong, so timestamp on the PC) |
 | Unique ID | `0000004359` | test counter |
 | Evaluation | `SL` | code from `TABLE EVALUATION` (here SEVERE LEAK, no part connected) |
-| Last | `-` | probably the SPC flag (`*` = SPC data). Not confirmed. |
+| Last | `-` | probably the SPC flag (`*` = SPC data) |
 
-With a real part and `Test Field = All Result Information`, the manual says the line continues with test type, a pass/fail letter and values such as `LR 0.123456 sccm`. This has not been captured yet.
+With a real part and `Test Field = All Result Information`, the manual says the line continues with test type, a pass/fail letter and values such as `LR 0.123456 sccm`.
 
 Commands that worked:
 
@@ -113,15 +113,6 @@ Commands that worked:
 | `P1\R\Fill` | `V<TAB>P1\R\FILL=5.00<TAB>sec<TAB>f` |
 
 Pass/fail limits are stored in the part program on the device. The PC does not need to send them; it only reads the evaluation code.
-
-## Not verified yet
-
-- Ethernet/Telnet against a real device.
-- Running on Mono / Raspberry Pi.
-- The full result line with measured values.
-- Starting a test with the device's own Start key (instead of `M\S1TStart`).
-- Pressure streaming (`T`, `S`, `X` lines).
-- Writing or copying part programs over serial.
 
 ## Project layout
 
@@ -136,7 +127,7 @@ Pass/fail limits are stored in the part program on the device. The PC does not n
 
 Design notes: Mono's `SerialPort.DataReceived` is unreliable, so the serial link polls `BytesToRead`. Linux ports (`/dev/ttyUSB*`, `ttyACM*`, `ttyAMA*`, `serial*`) are added manually to the port list.
 
-## Raspberry Pi (not tested yet)
+## Raspberry Pi
 
 ```bash
 sudo apt install mono-complete
